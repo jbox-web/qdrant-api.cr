@@ -28,6 +28,7 @@ spec/models/any_variants_spec.cr
 spec/models/app_build_telemetry_spec.cr
 spec/models/app_features_telemetry_spec.cr
 spec/models/audit_telemetry_spec.cr
+spec/models/batch_error_mode_spec.cr
 spec/models/batch_payloads_inner_spec.cr
 spec/models/batch_spec.cr
 spec/models/batch_update200_response_spec.cr
@@ -101,6 +102,8 @@ spec/models/datetime_index_params_spec.cr
 spec/models/datetime_index_type_spec.cr
 spec/models/datetime_key_expression_spec.cr
 spec/models/datetime_range_spec.cr
+spec/models/dbsf_query_spec.cr
+spec/models/dbsf_spec.cr
 spec/models/decay_params_expression_spec.cr
 spec/models/delete_alias_operation_spec.cr
 spec/models/delete_alias_spec.cr
@@ -192,6 +195,8 @@ spec/models/image_spec.cr
 spec/models/indexes_one_of1_spec.cr
 spec/models/indexes_one_of_spec.cr
 spec/models/indexes_spec.cr
+spec/models/indexing_algorithm_spec.cr
+spec/models/indexing_effort_spec.cr
 spec/models/inference_object_spec.cr
 spec/models/inference_usage_spec.cr
 spec/models/integer_index_params_spec.cr
@@ -296,6 +301,8 @@ spec/models/progress_tree_spec.cr
 spec/models/quantization_config_diff_spec.cr
 spec/models/quantization_config_spec.cr
 spec/models/quantization_search_params_spec.cr
+spec/models/query_batch_error_code_spec.cr
+spec/models/query_batch_error_spec.cr
 spec/models/query_batch_points200_response_spec.cr
 spec/models/query_groups_request_spec.cr
 spec/models/query_interface_spec.cr
@@ -511,6 +518,7 @@ src/qdrant-api/models/app_build_telemetry.cr
 src/qdrant-api/models/app_features_telemetry.cr
 src/qdrant-api/models/audit_telemetry.cr
 src/qdrant-api/models/batch.cr
+src/qdrant-api/models/batch_error_mode.cr
 src/qdrant-api/models/batch_payloads_inner.cr
 src/qdrant-api/models/batch_update200_response.cr
 src/qdrant-api/models/batch_vector_struct.cr
@@ -583,6 +591,8 @@ src/qdrant-api/models/datetime_index_params.cr
 src/qdrant-api/models/datetime_index_type.cr
 src/qdrant-api/models/datetime_key_expression.cr
 src/qdrant-api/models/datetime_range.cr
+src/qdrant-api/models/dbsf.cr
+src/qdrant-api/models/dbsf_query.cr
 src/qdrant-api/models/decay_params_expression.cr
 src/qdrant-api/models/delete_alias.cr
 src/qdrant-api/models/delete_alias_operation.cr
@@ -674,6 +684,8 @@ src/qdrant-api/models/image.cr
 src/qdrant-api/models/indexes.cr
 src/qdrant-api/models/indexes_one_of.cr
 src/qdrant-api/models/indexes_one_of1.cr
+src/qdrant-api/models/indexing_algorithm.cr
+src/qdrant-api/models/indexing_effort.cr
 src/qdrant-api/models/inference_object.cr
 src/qdrant-api/models/inference_usage.cr
 src/qdrant-api/models/integer_index_params.cr
@@ -779,6 +791,8 @@ src/qdrant-api/models/quantization_config.cr
 src/qdrant-api/models/quantization_config_diff.cr
 src/qdrant-api/models/quantization_search_params.cr
 src/qdrant-api/models/query.cr
+src/qdrant-api/models/query_batch_error.cr
+src/qdrant-api/models/query_batch_error_code.cr
 src/qdrant-api/models/query_batch_points200_response.cr
 src/qdrant-api/models/query_groups_request.cr
 src/qdrant-api/models/query_interface.cr

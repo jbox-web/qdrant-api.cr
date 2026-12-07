@@ -16,6 +16,9 @@ module Qdrant::Api
     def initialize(@value : ContextQuery)
     end
 
+    def initialize(@value : DbsfQuery)
+    end
+
     def initialize(@value : DiscoverQuery)
     end
 
@@ -49,7 +52,7 @@ module Qdrant::Api
     # List of classes defined in anyOf (OpenAPI v3)
     def self.openapi_any_of
       [
-        ContextQuery, DiscoverQuery, FormulaQuery, FusionQuery, NearestQuery, OrderByQuery, RecommendQuery, RelevanceFeedbackQuery, RrfQuery, SampleQuery, TextQuery,
+        ContextQuery, DbsfQuery, DiscoverQuery, FormulaQuery, FusionQuery, NearestQuery, OrderByQuery, RecommendQuery, RelevanceFeedbackQuery, RrfQuery, SampleQuery, TextQuery,
       ]
     end
 
@@ -65,6 +68,10 @@ module Qdrant::Api
       json = data.to_json
       begin
         return new(ContextQuery.from_json(json))
+      rescue JSON::ParseException | ArgumentError | TypeCastError
+      end
+      begin
+        return new(DbsfQuery.from_json(json))
       rescue JSON::ParseException | ArgumentError | TypeCastError
       end
       begin
@@ -113,6 +120,10 @@ module Qdrant::Api
     def self.new(ctx : YAML::ParseContext, node : YAML::Nodes::Node)
       begin
         return new(ContextQuery.new(ctx, node))
+      rescue YAML::ParseException | ArgumentError | TypeCastError
+      end
+      begin
+        return new(DbsfQuery.new(ctx, node))
       rescue YAML::ParseException | ArgumentError | TypeCastError
       end
       begin

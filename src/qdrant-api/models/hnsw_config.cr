@@ -19,15 +19,15 @@ module Qdrant::Api
     @[JSON::Field(key: "m", emit_null: false)]
     property m : Int32
 
-    # Number of neighbours to consider during the index building. Larger the value - more accurate the search, more time required to build index.
-    @[JSON::Field(key: "ef_construct", emit_null: false)]
-    property ef_construct : Int32
-
     # Minimal size threshold (in KiloBytes) below which full-scan is preferred over HNSW search. This measures the total size of vectors being queried against. When the maximum estimated amount of points that a condition satisfies is smaller than `full_scan_threshold_kb`, the query planner will use full-scan search instead of HNSW index traversal for better performance. Note: 1Kb = 1 vector of size 256
     @[JSON::Field(key: "full_scan_threshold", emit_null: false)]
     property full_scan_threshold : Int32
 
     # Optional properties
+    # Number of neighbours to consider during the index building. Larger the value - more accurate the search, more time required to build index. If unset, derived from `indexing_effort`: 64 for `low`, 100 for `medium`, 200 for `high`, 400 for `xhigh`.
+    @[JSON::Field(key: "ef_construct", emit_null: false)]
+    property ef_construct : Int32?
+
     # Number of parallel threads used for background index building. If 0 - automatically select from 8 to 16. Best to keep between 8 and 16 to prevent likelihood of slow building or broken/inefficient HNSW graphs. On small CPUs, less threads are used.
     @[JSON::Field(key: "max_indexing_threads", emit_null: false)]
     property max_indexing_threads : Int32? = 0
@@ -48,15 +48,23 @@ module Qdrant::Api
     @[JSON::Field(key: "inline_storage", emit_null: false)]
     property inline_storage : Bool?
 
+    # Algorithm that builds the graph. Default: `auto`.
+    @[JSON::Field(key: "indexing_algorithm", emit_null: false)]
+    property indexing_algorithm : IndexingAlgorithm?
+
+    # How much work the graph build may spend on quality. Sets the parameters of graphs built by PiPNN, and the default `ef_construct` of graphs built by HNSW. Default: `medium`.
+    @[JSON::Field(key: "indexing_effort", emit_null: false)]
+    property indexing_effort : IndexingEffort?
+
     validates(m, Int32, false, minimum: 0)
-    validates(ef_construct, Int32, false, minimum: 4)
+    validates(ef_construct, Int32, true, minimum: 4)
     validates(full_scan_threshold, Int32, false, minimum: 0)
     validates(max_indexing_threads, Int32, true, minimum: 0)
     validates(payload_m, Int32, true, minimum: 0)
 
     # Initializes the object
     # @param [Hash] attributes Model attributes in the form of hash
-    def initialize(@m : Int32, @ef_construct : Int32, @full_scan_threshold : Int32, @max_indexing_threads : Int32? = 0, @on_disk : Bool? = nil, @memory : Memory? = nil, @payload_m : Int32? = nil, @inline_storage : Bool? = nil)
+    def initialize(@m : Int32, @full_scan_threshold : Int32, @ef_construct : Int32? = nil, @max_indexing_threads : Int32? = 0, @on_disk : Bool? = nil, @memory : Memory? = nil, @payload_m : Int32? = nil, @inline_storage : Bool? = nil, @indexing_algorithm : IndexingAlgorithm? = nil, @indexing_effort : IndexingEffort? = nil)
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -87,6 +95,6 @@ module Qdrant::Api
       list_invalid_properties.empty?
     end
 
-    def_equals_and_hash(m, ef_construct, full_scan_threshold, max_indexing_threads, on_disk, memory, payload_m, inline_storage)
+    def_equals_and_hash(m, ef_construct, full_scan_threshold, max_indexing_threads, on_disk, memory, payload_m, inline_storage, indexing_algorithm, indexing_effort)
   end
 end

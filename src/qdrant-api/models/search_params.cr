@@ -19,7 +19,7 @@ module Qdrant::Api
     @[JSON::Field(key: "hnsw_ef", emit_null: false)]
     property hnsw_ef : Int32?
 
-    # Search without approximation. If set to true, search may run long but with exact results.
+    # Search without approximation. If set to true, search may run long but with exact results. Cannot be used together with `max_sparse_dims`.
     @[JSON::Field(key: "exact", emit_null: false)]
     property exact : Bool? = false
 
@@ -39,11 +39,16 @@ module Qdrant::Api
     @[JSON::Field(key: "idf", emit_null: false)]
     property idf : IdfParams?
 
+    # Only applicable to sparse vectors. Keep only the provided number of dimensions from the query. Dimensions are selected by largest absolute weight. This parameter enables approximate sparse search (Qdrant's default is exact): use with caution. Cannot be used together with `exact`.
+    @[JSON::Field(key: "max_sparse_dims", emit_null: false)]
+    property max_sparse_dims : Int32?
+
     validates(hnsw_ef, Int32, true, minimum: 1)
+    validates(max_sparse_dims, Int32, true, minimum: 1)
 
     # Initializes the object
     # @param [Hash] attributes Model attributes in the form of hash
-    def initialize(@hnsw_ef : Int32? = nil, @exact : Bool? = false, @quantization : QuantizationSearchParams? = nil, @indexed_only : Bool? = false, @acorn : AcornSearchParams? = nil, @idf : IdfParams? = nil)
+    def initialize(@hnsw_ef : Int32? = nil, @exact : Bool? = false, @quantization : QuantizationSearchParams? = nil, @indexed_only : Bool? = false, @acorn : AcornSearchParams? = nil, @idf : IdfParams? = nil, @max_sparse_dims : Int32? = nil)
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -51,6 +56,9 @@ module Qdrant::Api
     def list_invalid_properties
       invalid_properties = Array(String).new
       if (msg = hnsw_ef_validation_error(@hnsw_ef))
+        invalid_properties.push(msg)
+      end
+      if (msg = max_sparse_dims_validation_error(@max_sparse_dims))
         invalid_properties.push(msg)
       end
       invalid_properties
@@ -62,6 +70,6 @@ module Qdrant::Api
       list_invalid_properties.empty?
     end
 
-    def_equals_and_hash(hnsw_ef, exact, quantization, indexed_only, acorn, idf)
+    def_equals_and_hash(hnsw_ef, exact, quantization, indexed_only, acorn, idf, max_sparse_dims)
   end
 end

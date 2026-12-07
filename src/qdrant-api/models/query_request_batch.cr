@@ -17,9 +17,14 @@ module Qdrant::Api
     @[JSON::Field(key: "searches", emit_null: false)]
     property searches : Array(QueryRequest)
 
+    # Optional properties
+    # What to do if one of the queries in the batch fails. Default: `fail_batch`
+    @[JSON::Field(key: "on_error", emit_null: false)]
+    property on_error : BatchErrorMode?
+
     # Initializes the object
     # @param [Hash] attributes Model attributes in the form of hash
-    def initialize(@searches : Array(QueryRequest))
+    def initialize(@searches : Array(QueryRequest), @on_error : BatchErrorMode? = nil)
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -35,6 +40,6 @@ module Qdrant::Api
       list_invalid_properties.empty?
     end
 
-    def_equals_and_hash(searches)
+    def_equals_and_hash(searches, on_error)
   end
 end
