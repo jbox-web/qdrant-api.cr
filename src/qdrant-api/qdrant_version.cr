@@ -1,4 +1,4 @@
 module Qdrant::Api
   # Qdrant release this shard was generated from.
-  QDRANT_VERSION = "1.20.3"
+  QDRANT_VERSION = "1.20.4"
 end
