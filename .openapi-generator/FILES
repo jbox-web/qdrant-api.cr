@@ -176,6 +176,7 @@ spec/models/get_optimizations200_response_spec.cr
 spec/models/get_point200_response_spec.cr
 spec/models/get_points200_response_spec.cr
 spec/models/get_quotas200_response_spec.cr
+spec/models/get_shared_indexing200_response_spec.cr
 spec/models/gpu_device_telemetry_spec.cr
 spec/models/group_id_spec.cr
 spec/models/groups_result_spec.cr
@@ -294,6 +295,7 @@ spec/models/points_selector_spec.cr
 spec/models/pow_expression_spec.cr
 spec/models/pow_params_spec.cr
 spec/models/prefetch_prefetch_spec.cr
+spec/models/prefetch_result_spec.cr
 spec/models/prefetch_spec.cr
 spec/models/product_quantization_config_spec.cr
 spec/models/product_quantization_spec.cr
@@ -343,6 +345,7 @@ spec/models/replicate_points_spec.cr
 spec/models/replicate_shard_operation_spec.cr
 spec/models/replicate_shard_spec.cr
 spec/models/requests_telemetry_spec.cr
+spec/models/rescoring_strategy_spec.cr
 spec/models/resharding_direction_spec.cr
 spec/models/resharding_info_spec.cr
 spec/models/resharding_stage_spec.cr
@@ -357,6 +360,7 @@ spec/models/sample_spec.cr
 spec/models/scalar_quantization_config_spec.cr
 spec/models/scalar_quantization_spec.cr
 spec/models/scalar_type_spec.cr
+spec/models/scored_point_prefetch_inner_spec.cr
 spec/models/scored_point_spec.cr
 spec/models/scroll_points200_response_spec.cr
 spec/models/scroll_request_spec.cr
@@ -375,11 +379,14 @@ spec/models/segment_telemetry_spec.cr
 spec/models/segment_type_spec.cr
 spec/models/set_payload_operation_spec.cr
 spec/models/set_payload_spec.cr
+spec/models/set_shared_indexing_spec.cr
 spec/models/shard_clean_status_failed_telemetry_spec.cr
 spec/models/shard_clean_status_progress_telemetry_spec.cr
 spec/models/shard_clean_status_telemetry_one_of1_spec.cr
 spec/models/shard_clean_status_telemetry_one_of_spec.cr
 spec/models/shard_clean_status_telemetry_spec.cr
+spec/models/shard_generation_spec.cr
+spec/models/shard_history_spec.cr
 spec/models/shard_key_description_spec.cr
 spec/models/shard_key_selector_spec.cr
 spec/models/shard_key_spec.cr
@@ -392,6 +399,7 @@ spec/models/shard_transfer_info_spec.cr
 spec/models/shard_transfer_method_spec.cr
 spec/models/shard_update_queue_info_spec.cr
 spec/models/sharding_method_spec.cr
+spec/models/shared_indexing_status_spec.cr
 spec/models/slice_condition_spec.cr
 spec/models/slice_spec.cr
 spec/models/snapshot_description_spec.cr
@@ -665,6 +673,7 @@ src/qdrant-api/models/get_optimizations200_response.cr
 src/qdrant-api/models/get_point200_response.cr
 src/qdrant-api/models/get_points200_response.cr
 src/qdrant-api/models/get_quotas200_response.cr
+src/qdrant-api/models/get_shared_indexing200_response.cr
 src/qdrant-api/models/gpu_device_telemetry.cr
 src/qdrant-api/models/group_id.cr
 src/qdrant-api/models/groups_result.cr
@@ -784,6 +793,7 @@ src/qdrant-api/models/pow_expression.cr
 src/qdrant-api/models/pow_params.cr
 src/qdrant-api/models/prefetch.cr
 src/qdrant-api/models/prefetch_prefetch.cr
+src/qdrant-api/models/prefetch_result.cr
 src/qdrant-api/models/product_quantization.cr
 src/qdrant-api/models/product_quantization_config.cr
 src/qdrant-api/models/progress_tree.cr
@@ -832,6 +842,7 @@ src/qdrant-api/models/replicate_points_operation.cr
 src/qdrant-api/models/replicate_shard.cr
 src/qdrant-api/models/replicate_shard_operation.cr
 src/qdrant-api/models/requests_telemetry.cr
+src/qdrant-api/models/rescoring_strategy.cr
 src/qdrant-api/models/resharding_direction.cr
 src/qdrant-api/models/resharding_info.cr
 src/qdrant-api/models/resharding_stage.cr
@@ -847,6 +858,7 @@ src/qdrant-api/models/scalar_quantization.cr
 src/qdrant-api/models/scalar_quantization_config.cr
 src/qdrant-api/models/scalar_type.cr
 src/qdrant-api/models/scored_point.cr
+src/qdrant-api/models/scored_point_prefetch_inner.cr
 src/qdrant-api/models/scroll_points200_response.cr
 src/qdrant-api/models/scroll_request.cr
 src/qdrant-api/models/scroll_result.cr
@@ -864,11 +876,14 @@ src/qdrant-api/models/segment_telemetry.cr
 src/qdrant-api/models/segment_type.cr
 src/qdrant-api/models/set_payload.cr
 src/qdrant-api/models/set_payload_operation.cr
+src/qdrant-api/models/set_shared_indexing.cr
 src/qdrant-api/models/shard_clean_status_failed_telemetry.cr
 src/qdrant-api/models/shard_clean_status_progress_telemetry.cr
 src/qdrant-api/models/shard_clean_status_telemetry.cr
 src/qdrant-api/models/shard_clean_status_telemetry_one_of.cr
 src/qdrant-api/models/shard_clean_status_telemetry_one_of1.cr
+src/qdrant-api/models/shard_generation.cr
+src/qdrant-api/models/shard_history.cr
 src/qdrant-api/models/shard_key.cr
 src/qdrant-api/models/shard_key_description.cr
 src/qdrant-api/models/shard_key_selector.cr
@@ -881,6 +896,7 @@ src/qdrant-api/models/shard_transfer_info.cr
 src/qdrant-api/models/shard_transfer_method.cr
 src/qdrant-api/models/shard_update_queue_info.cr
 src/qdrant-api/models/sharding_method.cr
+src/qdrant-api/models/shared_indexing_status.cr
 src/qdrant-api/models/slice.cr
 src/qdrant-api/models/slice_condition.cr
 src/qdrant-api/models/snapshot_description.cr

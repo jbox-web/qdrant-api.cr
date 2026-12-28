@@ -7,7 +7,7 @@
 #
 
 module Qdrant::Api
-  # WARN: Work-in-progress, unimplemented  Text document for embedding. Requires inference infrastructure, unimplemented.
+  # Text document to be embedded into a vector by the specified model.  The `qdrant/bm25` model is computed by Qdrant itself and works everywhere. Other models require Qdrant Cloud Inference.
   class Document
     include JSON::Serializable
     include YAML::Serializable
@@ -24,7 +24,7 @@ module Qdrant::Api
     property model : String
 
     # Optional properties
-    # Additional options for the model, will be passed to the inference service as-is. See model cards for available options.
+    # Additional options for the model. For the `qdrant/bm25` model, these are the BM25 parameters. For other models, they are passed to the inference service as-is; see model cards for available options.
     @[JSON::Field(key: "options", emit_null: false)]
     property options : DocumentOptions?
 

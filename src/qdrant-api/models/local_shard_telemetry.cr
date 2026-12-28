@@ -61,6 +61,10 @@ module Qdrant::Api
     @[JSON::Field(key: "update_queue", emit_null: false)]
     property update_queue : ShardUpdateQueueInfo?
 
+    # History of the shard's data, as generations of updates. Replicas that share a generation have the same data up to where it ends on either of them, so they can be synced with partial snapshots.
+    @[JSON::Field(key: "history", emit_null: false)]
+    property history : ShardHistory?
+
     validates(total_optimized_points, Int32, false, minimum: 0)
     validates(vectors_size_bytes, Int32, true, minimum: 0)
     validates(payloads_size_bytes, Int32, true, minimum: 0)
@@ -69,7 +73,7 @@ module Qdrant::Api
 
     # Initializes the object
     # @param [Hash] attributes Model attributes in the form of hash
-    def initialize(@total_optimized_points : Int32, @variant_name : String? = nil, @status : ShardStatus? = nil, @vectors_size_bytes : Int32? = nil, @payloads_size_bytes : Int32? = nil, @num_points : Int32? = nil, @num_vectors : Int32? = nil, @num_vectors_by_name : Hash(String, Int32)? = nil, @segments : Array(SegmentTelemetry)? = nil, @optimizations : OptimizerTelemetry? = nil, @async_scorer : Bool? = nil, @indexed_only_excluded_vectors : Hash(String, Int32)? = nil, @update_queue : ShardUpdateQueueInfo? = nil)
+    def initialize(@total_optimized_points : Int32, @variant_name : String? = nil, @status : ShardStatus? = nil, @vectors_size_bytes : Int32? = nil, @payloads_size_bytes : Int32? = nil, @num_points : Int32? = nil, @num_vectors : Int32? = nil, @num_vectors_by_name : Hash(String, Int32)? = nil, @segments : Array(SegmentTelemetry)? = nil, @optimizations : OptimizerTelemetry? = nil, @async_scorer : Bool? = nil, @indexed_only_excluded_vectors : Hash(String, Int32)? = nil, @update_queue : ShardUpdateQueueInfo? = nil, @history : ShardHistory? = nil)
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -100,6 +104,6 @@ module Qdrant::Api
       list_invalid_properties.empty?
     end
 
-    def_equals_and_hash(variant_name, status, total_optimized_points, vectors_size_bytes, payloads_size_bytes, num_points, num_vectors, num_vectors_by_name, segments, optimizations, async_scorer, indexed_only_excluded_vectors, update_queue)
+    def_equals_and_hash(variant_name, status, total_optimized_points, vectors_size_bytes, payloads_size_bytes, num_points, num_vectors, num_vectors_by_name, segments, optimizations, async_scorer, indexed_only_excluded_vectors, update_queue, history)
   end
 end

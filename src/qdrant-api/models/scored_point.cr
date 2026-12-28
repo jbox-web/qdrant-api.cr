@@ -43,11 +43,15 @@ module Qdrant::Api
     @[JSON::Field(key: "order_value", emit_null: false)]
     property order_value : OrderValue?
 
+    # Results of the point in each prefetch of the request, returned if `with_prefetch_scores` is enabled. Element `i` belongs to the prefetch `i` of the request. `null` if the point did not come out of that prefetch.
+    @[JSON::Field(key: "prefetch", emit_null: false)]
+    property prefetch : Array(ScoredPointPrefetchInner)?
+
     validates(version, Int32, false, minimum: 0)
 
     # Initializes the object
     # @param [Hash] attributes Model attributes in the form of hash
-    def initialize(@id : ExtendedPointId, @version : Int32, @score : Float32, @payload : Hash(String, JSON::Any)? = nil, @vector : VectorStructOutput? = nil, @shard_key : ShardKey? = nil, @order_value : OrderValue? = nil)
+    def initialize(@id : ExtendedPointId, @version : Int32, @score : Float32, @payload : Hash(String, JSON::Any)? = nil, @vector : VectorStructOutput? = nil, @shard_key : ShardKey? = nil, @order_value : OrderValue? = nil, @prefetch : Array(ScoredPointPrefetchInner)? = nil)
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -66,6 +70,6 @@ module Qdrant::Api
       list_invalid_properties.empty?
     end
 
-    def_equals_and_hash(id, version, score, payload, vector, shard_key, order_value)
+    def_equals_and_hash(id, version, score, payload, vector, shard_key, order_value, prefetch)
   end
 end

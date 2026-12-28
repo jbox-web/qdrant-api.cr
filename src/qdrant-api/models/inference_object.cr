@@ -7,7 +7,7 @@
 #
 
 module Qdrant::Api
-  # WARN: Work-in-progress, unimplemented  Custom object for embedding. Requires inference infrastructure, unimplemented.
+  # Custom object to be embedded into a vector by the specified model.  Requires Qdrant Cloud Inference.
   class InferenceObject
     include JSON::Serializable
     include YAML::Serializable

@@ -7,7 +7,7 @@
 #
 
 module Qdrant::Api
-  # WARN: Work-in-progress, unimplemented  Image object for embedding. Requires inference infrastructure, unimplemented.
+  # Image to be embedded into a vector by the specified model.  Requires Qdrant Cloud Inference.
   class Image
     include JSON::Serializable
     include YAML::Serializable

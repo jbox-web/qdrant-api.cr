@@ -58,6 +58,10 @@ module Qdrant::Api
     @[JSON::Field(key: "partial_snapshot", emit_null: false)]
     property partial_snapshot : PartialSnapshotTelemetry?
 
+    # History of the replica's data, as generations of updates. Replicas that share a generation have the same data up to where it ends on either of them, so they can be synced with partial snapshots.
+    @[JSON::Field(key: "history", emit_null: false)]
+    property history : ShardHistory?
+
     validates(peer_id, Int32, false, minimum: 0)
     validates(total_optimized_points, Int32, true, minimum: 0)
     validates(vectors_size_bytes, Int32, true, minimum: 0)
@@ -67,7 +71,7 @@ module Qdrant::Api
 
     # Initializes the object
     # @param [Hash] attributes Model attributes in the form of hash
-    def initialize(@peer_id : Int32, @state : ReplicaState, @status : ShardStatus? = nil, @total_optimized_points : Int32? = nil, @vectors_size_bytes : Int32? = nil, @payloads_size_bytes : Int32? = nil, @num_points : Int32? = nil, @num_vectors : Int32? = nil, @num_vectors_by_name : Hash(String, Int32)? = nil, @shard_cleaning_status : ShardCleanStatusTelemetry? = nil, @partial_snapshot : PartialSnapshotTelemetry? = nil)
+    def initialize(@peer_id : Int32, @state : ReplicaState, @status : ShardStatus? = nil, @total_optimized_points : Int32? = nil, @vectors_size_bytes : Int32? = nil, @payloads_size_bytes : Int32? = nil, @num_points : Int32? = nil, @num_vectors : Int32? = nil, @num_vectors_by_name : Hash(String, Int32)? = nil, @shard_cleaning_status : ShardCleanStatusTelemetry? = nil, @partial_snapshot : PartialSnapshotTelemetry? = nil, @history : ShardHistory? = nil)
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -101,6 +105,6 @@ module Qdrant::Api
       list_invalid_properties.empty?
     end
 
-    def_equals_and_hash(peer_id, state, status, total_optimized_points, vectors_size_bytes, payloads_size_bytes, num_points, num_vectors, num_vectors_by_name, shard_cleaning_status, partial_snapshot)
+    def_equals_and_hash(peer_id, state, status, total_optimized_points, vectors_size_bytes, payloads_size_bytes, num_points, num_vectors, num_vectors_by_name, shard_cleaning_status, partial_snapshot, history)
   end
 end

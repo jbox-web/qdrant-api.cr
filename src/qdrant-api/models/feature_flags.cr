@@ -74,9 +74,9 @@ module Qdrant::Api
     @[JSON::Field(key: "versioned_deletes", emit_null: false)]
     property versioned_deletes : Bool? = false
 
-    # Build the main HNSW graph of large segments with PiPNN instead of inserting point by point. When disabled, PiPNN is *never* used and graphs are built with HNSW, whatever the `indexing_algorithm` of the HNSW config. When enabled, the `auto` algorithm uses PiPNN where it applies: segments that are large enough, have no older graph to build from, and whose vectors support it. Only changes how graphs are built: the resulting graph has the same format either way.  Disabled by default.
+    # Build the main HNSW graph of large segments with PiPNN instead of inserting point by point. When disabled, PiPNN is *never* used and graphs are built with HNSW, whatever the `indexing_algorithm` of the HNSW config. When enabled, the `auto` algorithm uses PiPNN where it applies: segments that are large enough, have no older graph to build from, and whose vectors support it. Only changes how graphs are built: the resulting graph has the same format either way.  Enabled by default.
     @[JSON::Field(key: "pipnn_graph_building", emit_null: false)]
-    property pipnn_graph_building : Bool? = false
+    property pipnn_graph_building : Bool? = true
 
     # Serverless-compatible deployment mode. Implies [`Self::write_segment_manifest`], [`Self::append_only_mutations`], [`Self::compact_bitmask`], [`Self::append_only_storages`], [`Self::compact_logstore_tracker`] and [`Self::versioned_deletes`].  Note that this will only be applied when passed into [`init_feature_flags`].
     @[JSON::Field(key: "serverless_compatible", emit_null: false)]
@@ -84,7 +84,7 @@ module Qdrant::Api
 
     # Initializes the object
     # @param [Hash] attributes Model attributes in the form of hash
-    def initialize(@all : Bool? = false, @incremental_hnsw_building : Bool? = true, @appendable_quantization : Bool? = true, @single_file_mmap_vector_storage : Bool? = true, @async_payload_storage : Bool? = true, @async_hnsw_graph : Bool? = false, @write_segment_manifest : Bool? = false, @append_only_mutations : Bool? = false, @compact_bitmask : Bool? = false, @append_only_storages : Bool? = false, @compact_logstore_tracker : Bool? = false, @transfer_raw_points : Bool? = true, @transfer_raw_payloads : Bool? = true, @combined_vector_storage : Bool? = true, @versioned_deletes : Bool? = false, @pipnn_graph_building : Bool? = false, @serverless_compatible : Bool? = false)
+    def initialize(@all : Bool? = false, @incremental_hnsw_building : Bool? = true, @appendable_quantization : Bool? = true, @single_file_mmap_vector_storage : Bool? = true, @async_payload_storage : Bool? = true, @async_hnsw_graph : Bool? = false, @write_segment_manifest : Bool? = false, @append_only_mutations : Bool? = false, @compact_bitmask : Bool? = false, @append_only_storages : Bool? = false, @compact_logstore_tracker : Bool? = false, @transfer_raw_points : Bool? = true, @transfer_raw_payloads : Bool? = true, @combined_vector_storage : Bool? = true, @versioned_deletes : Bool? = false, @pipnn_graph_building : Bool? = true, @serverless_compatible : Bool? = false)
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?

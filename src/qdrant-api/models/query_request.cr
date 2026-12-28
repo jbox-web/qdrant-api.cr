@@ -60,12 +60,16 @@ module Qdrant::Api
     @[JSON::Field(key: "lookup_from", emit_null: false)]
     property lookup_from : LookupLocation?
 
+    # Options for returning the score of each point in every prefetch of the request. Default is false. The scores are returned in the `prefetch` field of each point, in the same shape as the request's `prefetch`.
+    @[JSON::Field(key: "with_prefetch_scores", emit_null: false)]
+    property with_prefetch_scores : Bool?
+
     validates(limit, Int32, true, minimum: 1)
     validates(offset, Int32, true, minimum: 0)
 
     # Initializes the object
     # @param [Hash] attributes Model attributes in the form of hash
-    def initialize(@shard_key : ShardKeySelector? = nil, @prefetch : QueryRequestPrefetch? = nil, @query : QueryInterface? = nil, @using : String? = nil, @filter : Filter? = nil, @params : SearchParams? = nil, @score_threshold : Float32? = nil, @limit : Int32? = nil, @offset : Int32? = nil, @with_vector : WithVector? = nil, @with_payload : WithPayloadInterface? = nil, @lookup_from : LookupLocation? = nil)
+    def initialize(@shard_key : ShardKeySelector? = nil, @prefetch : QueryRequestPrefetch? = nil, @query : QueryInterface? = nil, @using : String? = nil, @filter : Filter? = nil, @params : SearchParams? = nil, @score_threshold : Float32? = nil, @limit : Int32? = nil, @offset : Int32? = nil, @with_vector : WithVector? = nil, @with_payload : WithPayloadInterface? = nil, @lookup_from : LookupLocation? = nil, @with_prefetch_scores : Bool? = nil)
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -87,6 +91,6 @@ module Qdrant::Api
       list_invalid_properties.empty?
     end
 
-    def_equals_and_hash(shard_key, prefetch, query, using, filter, params, score_threshold, limit, offset, with_vector, with_payload, lookup_from)
+    def_equals_and_hash(shard_key, prefetch, query, using, filter, params, score_threshold, limit, offset, with_vector, with_payload, lookup_from, with_prefetch_scores)
   end
 end

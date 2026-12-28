@@ -26,6 +26,9 @@ module Qdrant::Api
     @[JSON::Field(key: "wal_config", emit_null: false)]
     property wal_config : WalConfig
 
+    @[JSON::Field(key: "rescoring_strategy", emit_null: false)]
+    property rescoring_strategy : RescoringStrategy
+
     # Optional properties
     @[JSON::Field(key: "quantization_config", emit_null: false)]
     property quantization_config : QuantizationConfig?
@@ -42,7 +45,7 @@ module Qdrant::Api
 
     # Initializes the object
     # @param [Hash] attributes Model attributes in the form of hash
-    def initialize(@params : CollectionParams, @hnsw_config : HnswConfig, @optimizer_config : OptimizersConfig, @wal_config : WalConfig, @quantization_config : QuantizationConfig? = nil, @strict_mode_config : StrictModeConfigOutput? = nil, @uuid : String? = nil, @metadata : Hash(String, JSON::Any)? = nil)
+    def initialize(@params : CollectionParams, @hnsw_config : HnswConfig, @optimizer_config : OptimizersConfig, @wal_config : WalConfig, @rescoring_strategy : RescoringStrategy, @quantization_config : QuantizationConfig? = nil, @strict_mode_config : StrictModeConfigOutput? = nil, @uuid : String? = nil, @metadata : Hash(String, JSON::Any)? = nil)
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -58,6 +61,6 @@ module Qdrant::Api
       list_invalid_properties.empty?
     end
 
-    def_equals_and_hash(params, hnsw_config, optimizer_config, wal_config, quantization_config, strict_mode_config, uuid, metadata)
+    def_equals_and_hash(params, hnsw_config, optimizer_config, wal_config, quantization_config, strict_mode_config, uuid, metadata, rescoring_strategy)
   end
 end

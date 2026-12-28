@@ -38,9 +38,13 @@ module Qdrant::Api
     @[JSON::Field(key: "metadata", emit_null: false)]
     property metadata : Hash(String, JSON::Any)?
 
+    # How a search that rescores quantized results splits the rescoring across segments. Not shown if `auto`, the strategy recommended by this version (`by_shard`).
+    @[JSON::Field(key: "rescoring_strategy", emit_null: false)]
+    property rescoring_strategy : RescoringStrategy?
+
     # Initializes the object
     # @param [Hash] attributes Model attributes in the form of hash
-    def initialize(@params : CollectionParams, @hnsw_config : HnswConfig, @optimizer_config : OptimizersConfig, @wal_config : WalConfig? = nil, @quantization_config : QuantizationConfig? = nil, @strict_mode_config : StrictModeConfigOutput? = nil, @metadata : Hash(String, JSON::Any)? = nil)
+    def initialize(@params : CollectionParams, @hnsw_config : HnswConfig, @optimizer_config : OptimizersConfig, @wal_config : WalConfig? = nil, @quantization_config : QuantizationConfig? = nil, @strict_mode_config : StrictModeConfigOutput? = nil, @metadata : Hash(String, JSON::Any)? = nil, @rescoring_strategy : RescoringStrategy? = nil)
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -56,6 +60,6 @@ module Qdrant::Api
       list_invalid_properties.empty?
     end
 
-    def_equals_and_hash(params, hnsw_config, optimizer_config, wal_config, quantization_config, strict_mode_config, metadata)
+    def_equals_and_hash(params, hnsw_config, optimizer_config, wal_config, quantization_config, strict_mode_config, metadata, rescoring_strategy)
   end
 end

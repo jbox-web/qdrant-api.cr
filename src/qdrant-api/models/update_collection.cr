@@ -46,9 +46,13 @@ module Qdrant::Api
     @[JSON::Field(key: "metadata", emit_null: false)]
     property metadata : Hash(String, JSON::Any)?
 
+    # How a search that rescores quantized results splits the rescoring across segments. Takes effect on the next search; nothing is rebuilt. `auto` returns to the strategy recommended by this version. If none - it is left unchanged.
+    @[JSON::Field(key: "rescoring_strategy", emit_null: false)]
+    property rescoring_strategy : RescoringStrategy?
+
     # Initializes the object
     # @param [Hash] attributes Model attributes in the form of hash
-    def initialize(@vectors : Hash(String, VectorParamsDiff)? = nil, @optimizers_config : OptimizersConfigDiff? = nil, @params : CollectionParamsDiff? = nil, @hnsw_config : HnswConfigDiff? = nil, @quantization_config : QuantizationConfigDiff? = nil, @sparse_vectors : Hash(String, SparseVectorParams)? = nil, @strict_mode_config : StrictModeConfig? = nil, @metadata : Hash(String, JSON::Any)? = nil)
+    def initialize(@vectors : Hash(String, VectorParamsDiff)? = nil, @optimizers_config : OptimizersConfigDiff? = nil, @params : CollectionParamsDiff? = nil, @hnsw_config : HnswConfigDiff? = nil, @quantization_config : QuantizationConfigDiff? = nil, @sparse_vectors : Hash(String, SparseVectorParams)? = nil, @strict_mode_config : StrictModeConfig? = nil, @metadata : Hash(String, JSON::Any)? = nil, @rescoring_strategy : RescoringStrategy? = nil)
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -64,6 +68,6 @@ module Qdrant::Api
       list_invalid_properties.empty?
     end
 
-    def_equals_and_hash(vectors, optimizers_config, params, hnsw_config, quantization_config, sparse_vectors, strict_mode_config, metadata)
+    def_equals_and_hash(vectors, optimizers_config, params, hnsw_config, quantization_config, sparse_vectors, strict_mode_config, metadata, rescoring_strategy)
   end
 end
